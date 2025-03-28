@@ -21,8 +21,9 @@ public class TokenService : ITokenService
     
     public async Task<UserToken> GenerateTokenAsync(User user)
     {
-        IList<Claim> claims = await _authenticationService.GetClaimsAsync(user);
-        IList<string> roles = await _authenticationService.GetRolesAsync(user);
+        IList<Claim> claims = await _authenticationService.GetUserClaimsAsync(user);
+        IList<string> roles = await _authenticationService.GetUserRolesAsync(user);
+   
  
         claims.Add(new Claim(ClaimTypes.Email, user.Email));
         claims.Add(new Claim("UserId", user.Id));
@@ -33,6 +34,8 @@ public class TokenService : ITokenService
             claims.Add(new Claim(ClaimTypes.Role, role)); 
         }
 
+     
+
         var privateKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_configuration["Jwt:SecretKey"]));
         var credentials = new SigningCredentials(privateKey, SecurityAlgorithms.HmacSha256);
         var expiration = DateTime.UtcNow.AddMinutes(10);
@@ -41,6 +44,7 @@ public class TokenService : ITokenService
             issuer: _configuration["Jwt:Issuer"],
             audience: _configuration["Jwt:Audience"],
             claims: claims,
+            
             expires: expiration,
             signingCredentials: credentials
         );

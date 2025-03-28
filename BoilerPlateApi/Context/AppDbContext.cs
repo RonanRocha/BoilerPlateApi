@@ -1,4 +1,5 @@
 using BoilerPlateApi.Models.Account;
+using BoilerPlateApi.Services.Account;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
@@ -7,13 +8,15 @@ namespace BoilerPlateApi.Context;
 
 public class AppDbContext : IdentityDbContext<User>
 {
-    public AppDbContext(DbContextOptions<AppDbContext> options) : base(options)
+    private readonly IConfiguration _configuration;
+    public AppDbContext(DbContextOptions<AppDbContext> options, IConfiguration configuration) : base(options)
     {
-        
+        _configuration = configuration;
     }
     
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        ModelBuilderExtensions.Seed(modelBuilder, _configuration);
         base.OnModelCreating(modelBuilder);
         
         

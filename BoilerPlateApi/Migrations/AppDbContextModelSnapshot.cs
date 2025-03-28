@@ -105,6 +105,42 @@ namespace BoilerPlateApi.Migrations
                         .HasDatabaseName("UserNameIndex");
 
                     b.ToTable("user", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = "bab6cc5a-645a-434a-8682-42448751f780",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "97743d27-fd54-41f7-9ad2-aaa2f67f7a93",
+                            Email = "admin@localhost",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            Name = "Admin User",
+                            NormalizedEmail = "ADMIN@LOCALHOST",
+                            NormalizedUserName = "ADMIN@LOCALHOST",
+                            PasswordHash = "AQAAAAIAAYagAAAAEH6BvuCgo2it3eplX8fmUYAsy9UtZ1sBReXVIyY+p13AR0tRAT0Xx69p8pwNtCuWmA==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "111165f1-9fc0-46e7-8701-422b50160d03",
+                            TwoFactorEnabled = false,
+                            UserName = "admin@localhost"
+                        },
+                        new
+                        {
+                            Id = "cd703a23-5b94-45dd-bfd9-06ca835baae0",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "e32673c9-9d2b-4bb7-8385-bd1e5a0309d4",
+                            Email = "usuario@localhost",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            Name = "Default User",
+                            NormalizedEmail = "USUARIO@LOCALHOST",
+                            NormalizedUserName = "USUARIO@LOCALHOST",
+                            PasswordHash = "AQAAAAIAAYagAAAAEM6esS307MdRRbgV3KlYQnXEiMVZmoO0kqhoBSb54Ii3tL35X4YYJWFXHX1K6WxuVw==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "62b3c213-dc60-4fda-83ac-96f72f694f14",
+                            TwoFactorEnabled = false,
+                            UserName = "usuario@localhost"
+                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
@@ -136,6 +172,20 @@ namespace BoilerPlateApi.Migrations
                         .HasDatabaseName("RoleNameIndex");
 
                     b.ToTable("role", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = "18c21b5e-5a27-4f8b-8967-4883eff17729",
+                            Name = "Admin",
+                            NormalizedName = "ADMIN"
+                        },
+                        new
+                        {
+                            Id = "e9291ec8-469b-4cb4-b072-496d21e41db7",
+                            Name = "User",
+                            NormalizedName = "USER"
+                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -198,6 +248,29 @@ namespace BoilerPlateApi.Migrations
                         .HasDatabaseName("ix_user_claims_userid");
 
                     b.ToTable("user_claims", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            ClaimType = "Permission",
+                            ClaimValue = "CanRead",
+                            UserId = "bab6cc5a-645a-434a-8682-42448751f780"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            ClaimType = "Permission",
+                            ClaimValue = "CanWrite",
+                            UserId = "bab6cc5a-645a-434a-8682-42448751f780"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            ClaimType = "Permission",
+                            ClaimValue = "CanRead",
+                            UserId = "cd703a23-5b94-45dd-bfd9-06ca835baae0"
+                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<string>", b =>
@@ -245,6 +318,18 @@ namespace BoilerPlateApi.Migrations
                         .HasDatabaseName("ix_user_roles_roleid");
 
                     b.ToTable("user_roles", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            UserId = "bab6cc5a-645a-434a-8682-42448751f780",
+                            RoleId = "18c21b5e-5a27-4f8b-8967-4883eff17729"
+                        },
+                        new
+                        {
+                            UserId = "cd703a23-5b94-45dd-bfd9-06ca835baae0",
+                            RoleId = "e9291ec8-469b-4cb4-b072-496d21e41db7"
+                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<string>", b =>

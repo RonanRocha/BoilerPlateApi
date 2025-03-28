@@ -9,6 +9,7 @@ namespace BoilerPlateApi.Services.Account;
 public class AuthenticationService(
     ILogger<AuthenticationService> logger,
     UserManager<User> userManager,
+    RoleManager<IdentityRole> roleManager,
     SignInManager<User> signInManager,
     IConfiguration configuration
 )
@@ -108,12 +109,14 @@ public class AuthenticationService(
         return await userManager.FindByEmailAsync(email);
     }
 
-    public async Task<IList<Claim>> GetClaimsAsync(User user)
+    public async Task<IList<Claim>> GetUserClaimsAsync(User user)
     {
         return await userManager.GetClaimsAsync(user);
     }
+    
+ 
 
-    public async Task<IList<string>> GetRolesAsync(User user)
+    public async Task<IList<string>> GetUserRolesAsync(User user)
     {
         return await userManager.GetRolesAsync(user);
     }
