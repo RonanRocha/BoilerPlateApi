@@ -1,6 +1,6 @@
-namespace BoilerPlateApi.ViewModels;
+namespace BoilerPlateApi.ViewModels.Account.Request;
 
-public class RegisterViewModel(string name, string email, string password)
+public class RegisterRequest(string name, string email, string password)
 {
     public string Name { get; set; } = name;
     public string Email { get; set; } = email;

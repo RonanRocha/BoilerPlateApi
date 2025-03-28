@@ -4,7 +4,7 @@ using BoilerPlateApi.Models.Account;
 using BoilerPlateApi.ViewModels.Account.Results;
 using Microsoft.AspNetCore.Identity;
 
-namespace BoilerPlateApi.Services;
+namespace BoilerPlateApi.Services.Account;
 
 public class AuthenticationService(
     ILogger<AuthenticationService> logger,
@@ -50,7 +50,7 @@ public class AuthenticationService(
         catch (Exception ex)
         {
             logger.LogError(ex.Message);
-            return new LoginResult(false);
+            return new LoginResponse(false);
         }
     }
 

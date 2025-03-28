@@ -2,9 +2,9 @@ using Microsoft.AspNetCore.Identity;
 
 namespace BoilerPlateApi.ViewModels.Account.Results;
 
-public class LoginResult : SignInResult
+public class LoginResponse : SignInResult
 {
-    public LoginResult(bool isMfa)
+    public LoginResponse(bool isMfa)
     {
         IsMfa = isMfa;
     }
