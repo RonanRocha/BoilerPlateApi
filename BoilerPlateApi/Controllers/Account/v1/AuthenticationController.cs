@@ -1,3 +1,4 @@
+using Asp.Versioning;
 using BoilerPlateApi.Interfaces.Account;
 using BoilerPlateApi.Models.Account;
 using BoilerPlateApi.ViewModels.Account.Request;
@@ -5,9 +6,10 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using SignInResult = Microsoft.AspNetCore.Identity.SignInResult;
 
-namespace BoilerPlateApi.Controllers.Account;
+namespace BoilerPlateApi.Controllers.Account.v1;
 
-[Route("api/[controller]")]
+[ApiVersion("1.0")]
+[Route("api/v{version:apiVersion}/[controller]")]
 [ApiController]
 public class AuthenticationController : ControllerBase
 {
@@ -19,7 +21,7 @@ public class AuthenticationController : ControllerBase
         _authenticationService = authenticationService;
         _tokenService = tokenService;
     }
-
+    
     [HttpPost("Login")]
     public async Task<IActionResult> Login([FromBody] LoginRequest loginRequest)
     {
@@ -33,7 +35,12 @@ public class AuthenticationController : ControllerBase
 
             if (result.RequiresTwoFactor)
             {
-                return Ok("We sent confirmation in your e-mail");
+                return Ok(new
+                {
+                    RequiresTwoFactor = true,
+                    Message = "We send a code to your email address",
+                    Provider = "Email"
+                });
             }
 
             if (!result.Succeeded) return BadRequest("Failed login attempt");
@@ -58,8 +65,12 @@ public class AuthenticationController : ControllerBase
         if (!ModelState.IsValid)
             return BadRequest(ModelState.Select(x => x.Value?.Errors));
 
-        var result = await _authenticationService.RegisterUserAsync(registerRequest.Name, registerRequest.Email,
-            registerRequest.Password);
+        var result = await _authenticationService.RegisterUserAsync
+        (
+            registerRequest.Name,
+            registerRequest.Email,
+            registerRequest.Password
+        );
 
         if (!result) return BadRequest("Failed register attempt");
 
@@ -82,25 +93,29 @@ public class AuthenticationController : ControllerBase
     [HttpPost("LoginMfa")]
     public async Task<IActionResult> LoginMfa([FromBody] LoginMfaRequest loginMfaRequest)
     {
-
         try
         {
             if (ModelState.IsValid)
             {
-                var result = await _authenticationService.LoginMfaAsync(loginMfaRequest.Code, "Email");
+                User? user = await _authenticationService.GetUserAsync(loginMfaRequest.Email);
+                
+                if (user == null) return BadRequest("Failed to login attempt");
+
+                var mfaProviders = await _authenticationService.GetValidMfaProviders(user);
+                
+                if(!mfaProviders.Contains(loginMfaRequest.Provider)) return BadRequest("Failed to login attempt");
+                
+                var result = await _authenticationService.LoginMfaAsync(loginMfaRequest.Code, loginMfaRequest.Provider);
 
                 if (!result.Succeeded) return BadRequest("Failed login attempt");
-
-                User? user = await _authenticationService.GetUserAsync(loginMfaRequest.Email);
-            
-                if (user == null) return BadRequest("Failed to login attempt");
-            
-                UserToken userToken = await _tokenService.GenerateTokenAsync(user);
                 
+                UserToken userToken = await _tokenService.GenerateTokenAsync(user);
+
                 return Ok(userToken);
             }
 
             return BadRequest("Failed login attenpt");
+            
         }
         catch (Exception ex)
         {
@@ -114,18 +129,14 @@ public class AuthenticationController : ControllerBase
         if (ModelState.IsValid)
         {
             // BackgroundJob.Enqueue("resetpasswordqueue", () =>
-            //     _authenticationService.ResetPasswordAsync(command.Email)
+            //     _authenticationService.ResetPasswordAsync(forgotPasswordRequest.Email)
             // );
         }
 
         return Ok("Instructions to change password as sent to email");
     }
 
-    [HttpGet("ResetPassword")]
-    public async Task<IActionResult> ResetPassword(string token, string email)
-    {
-        return Ok(new { token = token, email = email });
-    }
+
 
     [HttpPost("ChangePassword")]
     public async Task<IActionResult> ChangePassword([FromBody] ResetPasswordRequest resetPasswordRequest)
@@ -133,8 +144,13 @@ public class AuthenticationController : ControllerBase
         if (!ModelState.IsValid)
             return BadRequest(ModelState.Select(x => x.Value?.Errors));
 
-        IdentityResult result =
-            await _authenticationService.ChangePasswordAsync(resetPasswordRequest.Email, resetPasswordRequest.Password, resetPasswordRequest.Token);
+        IdentityResult result = await _authenticationService.ChangePasswordAsync
+        (
+            resetPasswordRequest.Email,
+            resetPasswordRequest.Password,
+            resetPasswordRequest.Token
+        );
+
         if (!result.Succeeded) return BadRequest("Something is wrong");
         return Ok("Password changed successfuly");
     }

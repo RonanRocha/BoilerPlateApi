@@ -114,8 +114,6 @@ public class AuthenticationService(
         return await userManager.GetClaimsAsync(user);
     }
     
- 
-
     public async Task<IList<string>> GetUserRolesAsync(User user)
     {
         return await userManager.GetRolesAsync(user);
@@ -188,5 +186,10 @@ public class AuthenticationService(
     public async Task LogoutAsync()
     {
         await signInManager.SignOutAsync();
+    }
+
+    public async Task<IList<string>> GetValidMfaProviders(User user)
+    {
+     return await userManager.GetValidTwoFactorProvidersAsync(user);
     }
 }

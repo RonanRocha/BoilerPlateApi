@@ -16,5 +16,7 @@ public interface IAuthenticationService
     Task ResetPasswordAsync(string email);
     Task<IdentityResult> ChangePasswordAsync(string email, string password, string token);
     Task LogoutAsync();
+    Task<IList<string>> GetValidMfaProviders(User user);
+
 
 }

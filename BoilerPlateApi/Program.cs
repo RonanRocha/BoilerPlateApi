@@ -1,22 +1,54 @@
 using System.Text;
+using System.Threading.RateLimiting;
+using Asp.Versioning;
 using BoilerPlateApi.Context;
 using BoilerPlateApi.Interfaces.Account;
 using BoilerPlateApi.Models.Account;
 using BoilerPlateApi.Services.Account;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
+using Microsoft.OpenApi.Models;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddApiVersioning(options =>
+{
+    options.DefaultApiVersion = new ApiVersion(1,0);
+    options.ReportApiVersions = true;
+    options.ApiVersionReader = ApiVersionReader.Combine(new UrlSegmentApiVersionReader(), new HeaderApiVersionReader("X-Api-Version"));
+}).AddApiExplorer(options =>
+{
+    options.GroupNameFormat = "'v'VVV";
+    options.SubstituteApiVersionInUrl = true;
+});
+
+builder.Services.AddRateLimiter(opt =>
+{
+    opt.AddFixedWindowLimiter("DefaultRateLimit", options =>
+    {
+        options.PermitLimit = 100;
+        options.Window = TimeSpan.FromMinutes(1);
+        options.QueueLimit = 5;
+        options.QueueProcessingOrder = QueueProcessingOrder.OldestFirst;
+    });
+
+    opt.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+});
 
 // Add services to the container.
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
+builder.Services.AddSwaggerGen(opt =>
+{
+    opt.SwaggerDoc("v1", new OpenApiInfo { Title = "BoilerPlateApi - V1", Version = "v1.0" });
+});
 builder.Services.AddScoped<IAuthenticationService, AuthenticationService>();
 builder.Services.AddScoped<ITokenService, TokenService>();
+
 
 
 builder.Services.AddDbContext<AppDbContext>(options =>
@@ -26,8 +58,14 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 });
 
 
-
-builder.Services.AddIdentity<User, IdentityRole>(x => { x.SignIn.RequireConfirmedEmail = true; })
+/* configurações da autenticação  habilitar mfa confirmação por e-mail */
+builder.Services.AddIdentity<User, IdentityRole>(x =>
+    {
+        x.SignIn.RequireConfirmedEmail = false;
+        x.SignIn.RequireConfirmedAccount = false;
+        x.SignIn.RequireConfirmedPhoneNumber = false;
+        
+    })
     .AddEntityFrameworkStores<AppDbContext>()
     .AddDefaultTokenProviders();
 
@@ -63,6 +101,7 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseAuthentication();
+app.UseRateLimiter();
 app.UseHttpsRedirection();
 app.UseAuthorization();
 app.MapControllers();
