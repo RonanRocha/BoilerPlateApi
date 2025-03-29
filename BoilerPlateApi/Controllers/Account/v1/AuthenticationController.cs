@@ -22,13 +22,21 @@ public class AuthenticationController : ControllerBase
         _tokenService = tokenService;
     }
     
+    /// <summary>
+    /// Login Endpoint
+    /// </summary>
+    /// <param name="loginRequest"></param>
+    /// <response code="200">Get a bearer token to authentication endpoints</response>
+    /// <response code="422">Error in validation request</response>
+    /// <response code="400">Somenthing is wrong with authentication</response>
+    /// <response code="500">Internal server error</response>
     [HttpPost("Login")]
     public async Task<IActionResult> Login([FromBody] LoginRequest loginRequest)
     {
         try
         {
             if (!ModelState.IsValid)
-                return BadRequest(ModelState.Select(x => x.Value?.Errors));
+                return UnprocessableEntity(ModelState.Select(x => x.Value?.Errors));
 
             SignInResult result =
                 await _authenticationService.AuthenticateAsync(loginRequest.Email, loginRequest.Password);
@@ -59,11 +67,19 @@ public class AuthenticationController : ControllerBase
         }
     }
 
+    /// <summary>
+    /// Register Enpoint
+    /// </summary>
+    /// <param name="registerRequest"></param>
+    /// <response code="200">Message created successfuly</response>
+    /// <response code="422">Error in validation request</response>
+    /// <response code="400">Somenthing is wrong with register</response>
+    /// <response code="500">Internal server error</response>
     [HttpPost("Register")]
     public async Task<IActionResult> Register([FromBody] RegisterRequest registerRequest)
     {
         if (!ModelState.IsValid)
-            return BadRequest(ModelState.Select(x => x.Value?.Errors));
+            return UnprocessableEntity(ModelState.Select(x => x.Value?.Errors));
 
         var result = await _authenticationService.RegisterUserAsync
         (
