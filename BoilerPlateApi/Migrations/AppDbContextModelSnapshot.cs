@@ -22,7 +22,7 @@ namespace BoilerPlateApi.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("BoilerPlateApi.Models.Account.User", b =>
+            modelBuilder.Entity("BoilerPlateApi.Models.User", b =>
                 {
                     b.Property<string>("Id")
                         .HasColumnType("text")
@@ -53,11 +53,6 @@ namespace BoilerPlateApi.Migrations
                     b.Property<DateTimeOffset?>("LockoutEnd")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("lockoutend");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasColumnType("text")
-                        .HasColumnName("name");
 
                     b.Property<string>("NormalizedEmail")
                         .HasMaxLength(256)
@@ -109,35 +104,33 @@ namespace BoilerPlateApi.Migrations
                     b.HasData(
                         new
                         {
-                            Id = "bab6cc5a-645a-434a-8682-42448751f780",
+                            Id = "60fb68db-66e8-4339-a7e2-2aa6e3ff2162",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "97743d27-fd54-41f7-9ad2-aaa2f67f7a93",
+                            ConcurrencyStamp = "1c050c2a-e54b-4fc9-b169-43a5e9d79cfd",
                             Email = "admin@localhost",
                             EmailConfirmed = true,
                             LockoutEnabled = false,
-                            Name = "Admin User",
                             NormalizedEmail = "ADMIN@LOCALHOST",
                             NormalizedUserName = "ADMIN@LOCALHOST",
-                            PasswordHash = "AQAAAAIAAYagAAAAEH6BvuCgo2it3eplX8fmUYAsy9UtZ1sBReXVIyY+p13AR0tRAT0Xx69p8pwNtCuWmA==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEJHdIj4BYvsIA8d5XQQfIT8pfCjx3tiUPumIth5Bv240/2lD3Bi1YM/SaRUgDjA+xA==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "111165f1-9fc0-46e7-8701-422b50160d03",
+                            SecurityStamp = "ea2c0ea5-9af0-40ab-9e9d-e81537615593",
                             TwoFactorEnabled = false,
                             UserName = "admin@localhost"
                         },
                         new
                         {
-                            Id = "cd703a23-5b94-45dd-bfd9-06ca835baae0",
+                            Id = "8245d38f-a398-429a-a2f1-d59ab9d1f7b3",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "e32673c9-9d2b-4bb7-8385-bd1e5a0309d4",
+                            ConcurrencyStamp = "8a38718d-9284-4d6b-801e-6873c07507de",
                             Email = "usuario@localhost",
                             EmailConfirmed = true,
                             LockoutEnabled = false,
-                            Name = "Default User",
                             NormalizedEmail = "USUARIO@LOCALHOST",
                             NormalizedUserName = "USUARIO@LOCALHOST",
-                            PasswordHash = "AQAAAAIAAYagAAAAEM6esS307MdRRbgV3KlYQnXEiMVZmoO0kqhoBSb54Ii3tL35X4YYJWFXHX1K6WxuVw==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEGxBeit22MBZM0PvmNam2uBLD4iV8lyHeCKPkQu+D0MDLvYP0vw9PV2h1j6XG04vFQ==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "62b3c213-dc60-4fda-83ac-96f72f694f14",
+                            SecurityStamp = "631c15ae-05b2-4ded-aab3-8065ba4c71e4",
                             TwoFactorEnabled = false,
                             UserName = "usuario@localhost"
                         });
@@ -176,13 +169,13 @@ namespace BoilerPlateApi.Migrations
                     b.HasData(
                         new
                         {
-                            Id = "18c21b5e-5a27-4f8b-8967-4883eff17729",
+                            Id = "90d7cabb-4e49-4c78-9646-ef0bf04f9f53",
                             Name = "Admin",
                             NormalizedName = "ADMIN"
                         },
                         new
                         {
-                            Id = "e9291ec8-469b-4cb4-b072-496d21e41db7",
+                            Id = "9db8fa29-ae91-4507-8921-e579482c9921",
                             Name = "User",
                             NormalizedName = "USER"
                         });
@@ -255,21 +248,21 @@ namespace BoilerPlateApi.Migrations
                             Id = 1,
                             ClaimType = "Permission",
                             ClaimValue = "CanRead",
-                            UserId = "bab6cc5a-645a-434a-8682-42448751f780"
+                            UserId = "60fb68db-66e8-4339-a7e2-2aa6e3ff2162"
                         },
                         new
                         {
                             Id = 2,
                             ClaimType = "Permission",
                             ClaimValue = "CanWrite",
-                            UserId = "bab6cc5a-645a-434a-8682-42448751f780"
+                            UserId = "60fb68db-66e8-4339-a7e2-2aa6e3ff2162"
                         },
                         new
                         {
                             Id = 3,
                             ClaimType = "Permission",
                             ClaimValue = "CanRead",
-                            UserId = "cd703a23-5b94-45dd-bfd9-06ca835baae0"
+                            UserId = "8245d38f-a398-429a-a2f1-d59ab9d1f7b3"
                         });
                 });
 
@@ -322,13 +315,13 @@ namespace BoilerPlateApi.Migrations
                     b.HasData(
                         new
                         {
-                            UserId = "bab6cc5a-645a-434a-8682-42448751f780",
-                            RoleId = "18c21b5e-5a27-4f8b-8967-4883eff17729"
+                            UserId = "60fb68db-66e8-4339-a7e2-2aa6e3ff2162",
+                            RoleId = "90d7cabb-4e49-4c78-9646-ef0bf04f9f53"
                         },
                         new
                         {
-                            UserId = "cd703a23-5b94-45dd-bfd9-06ca835baae0",
-                            RoleId = "e9291ec8-469b-4cb4-b072-496d21e41db7"
+                            UserId = "8245d38f-a398-429a-a2f1-d59ab9d1f7b3",
+                            RoleId = "9db8fa29-ae91-4507-8921-e579482c9921"
                         });
                 });
 
@@ -368,7 +361,7 @@ namespace BoilerPlateApi.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<string>", b =>
                 {
-                    b.HasOne("BoilerPlateApi.Models.Account.User", null)
+                    b.HasOne("BoilerPlateApi.Models.User", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -378,7 +371,7 @@ namespace BoilerPlateApi.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<string>", b =>
                 {
-                    b.HasOne("BoilerPlateApi.Models.Account.User", null)
+                    b.HasOne("BoilerPlateApi.Models.User", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -395,7 +388,7 @@ namespace BoilerPlateApi.Migrations
                         .IsRequired()
                         .HasConstraintName("fk_user_roles_role_roleid");
 
-                    b.HasOne("BoilerPlateApi.Models.Account.User", null)
+                    b.HasOne("BoilerPlateApi.Models.User", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -405,7 +398,7 @@ namespace BoilerPlateApi.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<string>", b =>
                 {
-                    b.HasOne("BoilerPlateApi.Models.Account.User", null)
+                    b.HasOne("BoilerPlateApi.Models.User", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)

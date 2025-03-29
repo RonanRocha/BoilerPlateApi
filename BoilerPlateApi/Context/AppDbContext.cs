@@ -1,4 +1,4 @@
-using BoilerPlateApi.Models.Account;
+using BoilerPlateApi.Models;
 using BoilerPlateApi.Services.Account;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
@@ -18,7 +18,6 @@ public class AppDbContext : IdentityDbContext<User>
     {
         ModelBuilderExtensions.Seed(modelBuilder, _configuration);
         base.OnModelCreating(modelBuilder);
-        
         
         modelBuilder.Entity<User>(b =>
         {
@@ -44,9 +43,7 @@ public class AppDbContext : IdentityDbContext<User>
         {
             b.ToTable("user_tokens");
         });
-
-   
-
+        
         modelBuilder.Entity<IdentityRoleClaim<string>>(b =>
         {
             b.ToTable("role_claims");
