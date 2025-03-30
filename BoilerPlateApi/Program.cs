@@ -61,7 +61,7 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 builder.Services.AddIdentityApiEndpoints<User>(x =>
     {
         x.SignIn.RequireConfirmedEmail = true;
-        x.SignIn.RequireConfirmedAccount = false;
+        x.SignIn.RequireConfirmedAccount = true;
         x.SignIn.RequireConfirmedPhoneNumber = false;
     })
     .AddEntityFrameworkStores<AppDbContext>()
