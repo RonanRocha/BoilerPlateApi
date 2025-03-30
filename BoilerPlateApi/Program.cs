@@ -2,18 +2,17 @@ using System.Threading.RateLimiting;
 using Asp.Versioning;
 using Asp.Versioning.Conventions;
 using BoilerPlateApi.Context;
+using BoilerPlateApi.EndPoints;
 using BoilerPlateApi.Models;
 using BoilerPlateApi.Services.Account;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Identity.UI.Services;
-using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
 
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddTransient<IEmailSender, EmailService>();
+builder.Services.AddTransient<IEmailSender<User>, EmailSender<User>>();
 
 builder.Services.AddApiVersioning(options =>
 {
@@ -92,10 +91,7 @@ app.MapGroup("/api/v{version:apiVersion}/authentication/")
     .MapToApiVersion(1.0)
     .MapIdentityApi<User>();
 
-app.MapPost("/api/v{version:apiVersion}/authentication/logout",
-        async (SignInManager<User> signInManager, [FromBody] object? empty) => { await signInManager.SignOutAsync(); })
-    .WithApiVersionSet(apiVersionSet)
-    .MapToApiVersion(1.0);
+app.AddIdentityExtensionEndpoints(apiVersionSet);
 
 //app.MapControllers();
 
