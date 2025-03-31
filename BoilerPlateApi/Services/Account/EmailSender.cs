@@ -1,3 +1,4 @@
+using BoilerPlateApi.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.WebUtilities;
 
@@ -9,6 +10,8 @@ public class EmailSender<TUser>(
     LinkGenerator linkGenerator, 
     IHttpContextAccessor httpContextAccessor) : IEmailSender<TUser> where TUser : IdentityUser
 {
+    
+    private string? appUrl = configuration.GetValue<string>("AppUrl");
 
     public async Task SendEmailAsync(string email, string subject, string htmlMessage)
     {
@@ -40,7 +43,7 @@ public class EmailSender<TUser>(
 
     public async Task SendPasswordResetLinkAsync(TUser user, string email, string resetLink)
     {
-        string appDomain = Path.Combine(configuration["AppUrl"], "/account/resetPassword/");
+        if (string.IsNullOrEmpty(appUrl)) throw new InvalidOperationException("app url is null");
         
         var parameters = new Dictionary<string, string?>
         {
@@ -48,7 +51,7 @@ public class EmailSender<TUser>(
             { "token", resetLink }
         };
 
-        string url = QueryHelpers.AddQueryString(appDomain, parameters);
+        string url = QueryHelpers.AddQueryString(appUrl, parameters);
         string subject = "Password Reset Request – BoilerPlateApi";
         string body = $"<h1>Reset Your Password</h1><p>Click <a href='{url}'>here</a> to reset your password.</p>";
 
@@ -57,7 +60,10 @@ public class EmailSender<TUser>(
 
     public async Task SendPasswordResetCodeAsync(TUser user, string email, string resetCode)
     {
-        string appDomain = Path.Combine(configuration["AppUrl"], "account/resetPassword/");
+        
+        if (string.IsNullOrEmpty(appUrl)) throw new InvalidOperationException("app url is null");
+        
+        string appDomain = Path.Combine(appUrl, "account/resetPassword/");
         
         var parameters = new Dictionary<string, string?>
         {

@@ -6,17 +6,12 @@ using Microsoft.EntityFrameworkCore;
 
 namespace BoilerPlateApi.Context;
 
-public class AppDbContext : IdentityDbContext<User>
+public class AppDbContext(DbContextOptions<AppDbContext> options, IConfiguration configuration)
+    : IdentityDbContext<User>(options)
 {
-    private readonly IConfiguration _configuration;
-    public AppDbContext(DbContextOptions<AppDbContext> options, IConfiguration configuration) : base(options)
-    {
-        _configuration = configuration;
-    }
-    
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        ModelBuilderExtensions.Seed(modelBuilder, _configuration);
+        ModelBuilderExtensions.Seed(modelBuilder, configuration);
         base.OnModelCreating(modelBuilder);
         
         modelBuilder.Entity<User>(b =>

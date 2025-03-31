@@ -86,12 +86,11 @@ app.UseRateLimiter();
 app.UseHttpsRedirection();
 app.UseAuthorization();
 
-app.MapGroup("/api/v{version:apiVersion}/authentication/")
+app.AddAuthenticationEndpoints()
     .WithApiVersionSet(apiVersionSet)
-    .MapToApiVersion(1.0)
-    .MapIdentityApi<User>();
-
-app.AddIdentityExtensionEndpoints(apiVersionSet);
+    .MapToApiVersion(1.0);
+    
+    
 
 //app.MapControllers();
 
