@@ -12,6 +12,7 @@ namespace BoilerPlateApi.EndPoints
             var group = app.MapGroup("/api/v{version:apiVersion}/customers");
 
             group.MapGet("/", GetAllCustomers).WithTags("Customers").RequireAuthorization();
+            group.MapGet("/report", GetReport).WithTags("Customers").RequireAuthorization("administrators");
 
             return group;
         }
@@ -22,6 +23,10 @@ namespace BoilerPlateApi.EndPoints
             return Results.Ok("lista de clientes");
         }
 
+        private static async Task<IResult> GetReport()
+        {
+            return Results.Ok("Relatório importante somente administradores podem ver");
+        }
 
     }
 }

@@ -15,6 +15,11 @@ using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Services.AddAuthorizationBuilder()
+  .AddPolicy("administrators", policy =>
+        policy
+            .RequireRole("Admin"));
+
 
 builder.Services.AddHttpLogging(o => { });
 
@@ -94,9 +99,14 @@ builder.Services.AddSwaggerGen(c =>
 
 builder.Services.AddDbContext<AppDbContext>(options =>
 {
-    options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection"),
-        x => x.MigrationsAssembly(typeof(AppDbContext).Assembly.GetName().ToString()));
+
+    options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection"),
+       x => x.MigrationsAssembly(typeof(AppDbContext).Assembly.GetName().ToString()));
     options.UseLowerCaseNamingConvention();
+
+    //options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection"),
+    //    x => x.MigrationsAssembly(typeof(AppDbContext).Assembly.GetName().ToString()));
+    //options.UseLowerCaseNamingConvention();
 });
 
 
