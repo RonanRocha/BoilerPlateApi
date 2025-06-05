@@ -3,14 +3,29 @@ using Asp.Versioning;
 using Asp.Versioning.Conventions;
 using BoilerPlateApi.Context;
 using BoilerPlateApi.EndPoints;
+using BoilerPlateApi.Middlewares;
 using BoilerPlateApi.Models;
 using BoilerPlateApi.Services.Account;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.OpenApi.Models;
+using Serilog;
 
 
 var builder = WebApplication.CreateBuilder(args);
+
+
+builder.Services.AddHttpLogging(o => { });
+
+Log.Logger = new LoggerConfiguration()
+    .Enrich.FromLogContext()
+    .WriteTo.Console(outputTemplate: "[{Timestamp:HH:mm:ss} {Level:u3}] {Message} (User: {UserName}){NewLine}{Exception}")
+    .WriteTo.File("logs/log.txt", rollingInterval: RollingInterval.Day, outputTemplate: "[{Timestamp:HH:mm:ss} {Level:u3}] {Message} (User: {UserName}){NewLine}{Exception}")
+    .CreateLogger();
+
+
+builder.Host.UseSerilog();
 
 builder.Services.AddTransient<IEmailSender<User>, EmailSender<User>>();
 
@@ -46,7 +61,35 @@ builder.Services.AddRateLimiter(opt =>
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
+builder.Services.AddSwaggerGen(c =>
+{
+    c.SwaggerDoc("v1", new OpenApiInfo { Title = "apiagenda", Version = "v1" });
+
+    c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme()
+    {
+        Name = "Authorization",
+        Type = SecuritySchemeType.ApiKey,
+        Scheme = "Bearer",
+        BearerFormat = "JWT",
+        In = ParameterLocation.Header,
+        Description = @"JWT Authorization header using the Bearer scheme.
+                   \r\n\r\n Enter 'Bearer'[space] and then your token in the text input below.",
+    });
+    c.AddSecurityRequirement(new OpenApiSecurityRequirement
+                {
+                    {
+                          new OpenApiSecurityScheme
+                          {
+                              Reference = new OpenApiReference
+                              {
+                                  Type = ReferenceType.SecurityScheme,
+                                  Id = "Bearer"
+                              }
+                          },
+                         new string[] {}
+                    }
+                });
+});
 
 
 builder.Services.AddDbContext<AppDbContext>(options =>
@@ -81,16 +124,26 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
-app.UseAuthentication();
+
+app.UseSerilogRequestLogging();
+
 app.UseRateLimiter();
 app.UseHttpsRedirection();
+
+app.UseRouting();
+app.UseAuthentication();
 app.UseAuthorization();
+app.UseMiddleware<UserEnricherMIddleware>();
 
 app.AddAuthenticationEndpoints()
     .WithApiVersionSet(apiVersionSet)
     .MapToApiVersion(1.0);
-    
-    
+
+app.AddCustomersEndpoints()
+    .WithApiVersionSet(apiVersionSet)
+    .MapToApiVersion(1.0);
+
+
 
 //app.MapControllers();
 
