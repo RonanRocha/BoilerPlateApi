@@ -4,5 +4,4 @@ namespace BoilerPlateApi.Models;
 
 public class User : IdentityUser
 {
-    
 }

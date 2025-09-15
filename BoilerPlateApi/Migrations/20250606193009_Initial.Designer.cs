@@ -11,7 +11,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace BoilerPlateApi.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20250605220452_Initial")]
+    [Migration("20250606193009_Initial")]
     partial class Initial
     {
         /// <inheritdoc />
@@ -102,33 +102,33 @@ namespace BoilerPlateApi.Migrations
                     b.HasData(
                         new
                         {
-                            Id = "a27bbdc3-d39c-4ce8-9701-3f1a025ba1af",
+                            Id = "80737bc0-4c1d-45a9-95ee-da624677ecb6",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "34b10131-3cee-4703-b26c-e5a63ada1d7f",
+                            ConcurrencyStamp = "02628bbd-b26b-4759-9e97-379037498e14",
                             Email = "admin@localhost",
                             EmailConfirmed = true,
                             LockoutEnabled = false,
                             NormalizedEmail = "ADMIN@LOCALHOST",
                             NormalizedUserName = "ADMIN@LOCALHOST",
-                            PasswordHash = "AQAAAAIAAYagAAAAEAiXa0CASHpzjdbnLo+tDjCeiVTVn3687D+wihcb0Qlld8gkdhIJZqRYLiGLdLv+nQ==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEP5Vl5ornA9O6+QJ4sTsWGUjd2kEPi/lLCwXPOozqBS1WwoPMx8v43bpc5jFoK/CgQ==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "e1c0814e-e057-4f60-922d-4e4b1645d734",
+                            SecurityStamp = "9184a240-4232-4c84-a439-84880a1440a9",
                             TwoFactorEnabled = false,
                             UserName = "admin@localhost"
                         },
                         new
                         {
-                            Id = "0172303a-aa0c-4d87-8ea9-485d02fc81be",
+                            Id = "7f82f5e8-5a0d-4aad-8300-2026ad0ac1cb",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "b6cd9903-18c6-4bf7-8994-8c41c61e24dd",
+                            ConcurrencyStamp = "d9e0ff4b-9ce2-4b37-ab84-b8f00882324e",
                             Email = "user@localhost",
                             EmailConfirmed = true,
                             LockoutEnabled = false,
                             NormalizedEmail = "USER@LOCALHOST",
                             NormalizedUserName = "USER@LOCALHOST",
-                            PasswordHash = "AQAAAAIAAYagAAAAEFRGM/Vao/PIMK4vMD8Kdh3q/Ffy5XpyroEu8wwn9LcbDAZepdca4RHmnRcorh42BA==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEBwX5kuBlhLvG06ioURcOtI0NGnmTf+hhWQEaEGYR/rvA1jZCQP3Tdos5HzQE5q8ig==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "63a2c53e-4f9d-4acb-97d6-73f52e1070ba",
+                            SecurityStamp = "cccef8fd-eff8-4b0f-a968-62abf2f81de0",
                             TwoFactorEnabled = false,
                             UserName = "user@localhost"
                         });
@@ -167,13 +167,13 @@ namespace BoilerPlateApi.Migrations
                     b.HasData(
                         new
                         {
-                            Id = "434f551b-07c6-4e25-bdab-9ce99b25ea17",
+                            Id = "a067d425-ea05-42f5-b276-51138338b58f",
                             Name = "Admin",
                             NormalizedName = "ADMIN"
                         },
                         new
                         {
-                            Id = "b5cb7b12-9fa4-43df-ad59-91f26a94acd5",
+                            Id = "819a0d3a-2fd3-43ed-80c4-3b399853d64d",
                             Name = "User",
                             NormalizedName = "USER"
                         });
@@ -242,14 +242,14 @@ namespace BoilerPlateApi.Migrations
                             Id = 1,
                             ClaimType = "Permission",
                             ClaimValue = "CanRead",
-                            UserId = "a27bbdc3-d39c-4ce8-9701-3f1a025ba1af"
+                            UserId = "80737bc0-4c1d-45a9-95ee-da624677ecb6"
                         },
                         new
                         {
                             Id = 2,
                             ClaimType = "Permission",
                             ClaimValue = "CanWrite",
-                            UserId = "a27bbdc3-d39c-4ce8-9701-3f1a025ba1af"
+                            UserId = "80737bc0-4c1d-45a9-95ee-da624677ecb6"
                         });
                 });
 
@@ -302,13 +302,13 @@ namespace BoilerPlateApi.Migrations
                     b.HasData(
                         new
                         {
-                            UserId = "a27bbdc3-d39c-4ce8-9701-3f1a025ba1af",
-                            RoleId = "434f551b-07c6-4e25-bdab-9ce99b25ea17"
+                            UserId = "80737bc0-4c1d-45a9-95ee-da624677ecb6",
+                            RoleId = "a067d425-ea05-42f5-b276-51138338b58f"
                         },
                         new
                         {
-                            UserId = "0172303a-aa0c-4d87-8ea9-485d02fc81be",
-                            RoleId = "b5cb7b12-9fa4-43df-ad59-91f26a94acd5"
+                            UserId = "7f82f5e8-5a0d-4aad-8300-2026ad0ac1cb",
+                            RoleId = "819a0d3a-2fd3-43ed-80c4-3b399853d64d"
                         });
                 });
 

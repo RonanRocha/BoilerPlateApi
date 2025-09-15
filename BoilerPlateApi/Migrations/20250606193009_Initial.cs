@@ -163,8 +163,8 @@ namespace BoilerPlateApi.Migrations
                 columns: new[] { "id", "concurrencystamp", "name", "normalizedname" },
                 values: new object[,]
                 {
-                    { "434f551b-07c6-4e25-bdab-9ce99b25ea17", null, "Admin", "ADMIN" },
-                    { "b5cb7b12-9fa4-43df-ad59-91f26a94acd5", null, "User", "USER" }
+                    { "819a0d3a-2fd3-43ed-80c4-3b399853d64d", null, "User", "USER" },
+                    { "a067d425-ea05-42f5-b276-51138338b58f", null, "Admin", "ADMIN" }
                 });
 
             migrationBuilder.InsertData(
@@ -172,8 +172,8 @@ namespace BoilerPlateApi.Migrations
                 columns: new[] { "id", "accessfailedcount", "concurrencystamp", "email", "emailconfirmed", "lockoutenabled", "lockoutend", "normalizedemail", "normalizedusername", "passwordhash", "phonenumber", "phonenumberconfirmed", "securitystamp", "twofactorenabled", "username" },
                 values: new object[,]
                 {
-                    { "0172303a-aa0c-4d87-8ea9-485d02fc81be", 0, "b6cd9903-18c6-4bf7-8994-8c41c61e24dd", "user@localhost", true, false, null, "USER@LOCALHOST", "USER@LOCALHOST", "AQAAAAIAAYagAAAAEFRGM/Vao/PIMK4vMD8Kdh3q/Ffy5XpyroEu8wwn9LcbDAZepdca4RHmnRcorh42BA==", null, false, "63a2c53e-4f9d-4acb-97d6-73f52e1070ba", false, "user@localhost" },
-                    { "a27bbdc3-d39c-4ce8-9701-3f1a025ba1af", 0, "34b10131-3cee-4703-b26c-e5a63ada1d7f", "admin@localhost", true, false, null, "ADMIN@LOCALHOST", "ADMIN@LOCALHOST", "AQAAAAIAAYagAAAAEAiXa0CASHpzjdbnLo+tDjCeiVTVn3687D+wihcb0Qlld8gkdhIJZqRYLiGLdLv+nQ==", null, false, "e1c0814e-e057-4f60-922d-4e4b1645d734", false, "admin@localhost" }
+                    { "7f82f5e8-5a0d-4aad-8300-2026ad0ac1cb", 0, "d9e0ff4b-9ce2-4b37-ab84-b8f00882324e", "user@localhost", true, false, null, "USER@LOCALHOST", "USER@LOCALHOST", "AQAAAAIAAYagAAAAEBwX5kuBlhLvG06ioURcOtI0NGnmTf+hhWQEaEGYR/rvA1jZCQP3Tdos5HzQE5q8ig==", null, false, "cccef8fd-eff8-4b0f-a968-62abf2f81de0", false, "user@localhost" },
+                    { "80737bc0-4c1d-45a9-95ee-da624677ecb6", 0, "02628bbd-b26b-4759-9e97-379037498e14", "admin@localhost", true, false, null, "ADMIN@LOCALHOST", "ADMIN@LOCALHOST", "AQAAAAIAAYagAAAAEP5Vl5ornA9O6+QJ4sTsWGUjd2kEPi/lLCwXPOozqBS1WwoPMx8v43bpc5jFoK/CgQ==", null, false, "9184a240-4232-4c84-a439-84880a1440a9", false, "admin@localhost" }
                 });
 
             migrationBuilder.InsertData(
@@ -181,8 +181,8 @@ namespace BoilerPlateApi.Migrations
                 columns: new[] { "id", "claimtype", "claimvalue", "userid" },
                 values: new object[,]
                 {
-                    { 1, "Permission", "CanRead", "a27bbdc3-d39c-4ce8-9701-3f1a025ba1af" },
-                    { 2, "Permission", "CanWrite", "a27bbdc3-d39c-4ce8-9701-3f1a025ba1af" }
+                    { 1, "Permission", "CanRead", "80737bc0-4c1d-45a9-95ee-da624677ecb6" },
+                    { 2, "Permission", "CanWrite", "80737bc0-4c1d-45a9-95ee-da624677ecb6" }
                 });
 
             migrationBuilder.InsertData(
@@ -190,8 +190,8 @@ namespace BoilerPlateApi.Migrations
                 columns: new[] { "roleid", "userid" },
                 values: new object[,]
                 {
-                    { "b5cb7b12-9fa4-43df-ad59-91f26a94acd5", "0172303a-aa0c-4d87-8ea9-485d02fc81be" },
-                    { "434f551b-07c6-4e25-bdab-9ce99b25ea17", "a27bbdc3-d39c-4ce8-9701-3f1a025ba1af" }
+                    { "819a0d3a-2fd3-43ed-80c4-3b399853d64d", "7f82f5e8-5a0d-4aad-8300-2026ad0ac1cb" },
+                    { "a067d425-ea05-42f5-b276-51138338b58f", "80737bc0-4c1d-45a9-95ee-da624677ecb6" }
                 });
 
             migrationBuilder.CreateIndex(

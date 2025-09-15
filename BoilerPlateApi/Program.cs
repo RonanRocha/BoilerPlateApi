@@ -68,7 +68,7 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(c =>
 {
-    c.SwaggerDoc("v1", new OpenApiInfo { Title = "apiagenda", Version = "v1" });
+    c.SwaggerDoc("v1", new OpenApiInfo { Title = "BoilerPlateAPI", Version = "v1" });
 
     c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme()
     {
@@ -110,16 +110,22 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 });
 
 
-builder.Services.AddIdentityApiEndpoints<User>(x =>
+builder.Services.AddIdentityCore<User>(
+    x =>
     {
         x.SignIn.RequireConfirmedEmail = true;
         x.SignIn.RequireConfirmedAccount = true;
         x.SignIn.RequireConfirmedPhoneNumber = false;
     })
-    .AddEntityFrameworkStores<AppDbContext>()
-    .AddDefaultTokenProviders();
+.AddRoles<IdentityRole>()
+.AddEntityFrameworkStores<AppDbContext>()
+.AddSignInManager()
+.AddRoleManager<RoleManager<IdentityRole>>()
+.AddDefaultTokenProviders();
 
 builder.Services.AddAuthentication();
+
+builder.Services.AddIdentityApiEndpoints<User>();
 
 var app = builder.Build();
 
@@ -133,6 +139,8 @@ if (app.Environment.IsDevelopment())
     app.UseSwagger();
     app.UseSwaggerUI();
 }
+
+
 
 
 app.UseSerilogRequestLogging();
@@ -153,8 +161,5 @@ app.AddCustomersEndpoints()
     .WithApiVersionSet(apiVersionSet)
     .MapToApiVersion(1.0);
 
-
-
-//app.MapControllers();
 
 app.Run();
