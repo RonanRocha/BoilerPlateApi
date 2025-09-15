@@ -36,24 +36,38 @@ public static class ModelBuilderExtensions
     private static void SeedUsers(ModelBuilder modelBuilder, IConfiguration configuration, List<IdentityRole> roles)
     {
 
-            string? password = configuration["DefaultUsers:Admin:Password"];
-            string? email = configuration["DefaultUsers:Admin:Email"];
+            string? admin_password = configuration["DefaultUsers:Admin:Password"];
+            string? admin_email = configuration["DefaultUsers:Admin:Email"];
 
-            if (string.IsNullOrWhiteSpace(password) || string.IsNullOrWhiteSpace(email))
+           string? user_password = configuration["DefaultUsers:User:Password"];
+           string? user_email = configuration["DefaultUsers:User:Email"];
+
+        if (string.IsNullOrWhiteSpace(admin_password) || string.IsNullOrWhiteSpace(admin_email))
             {
                 throw new Exception("Password and Email are required to seed users, verify in appsettings.json");
             }
             
             var passwordHasher = new PasswordHasher<User>();
+
             List<User> users = new List<User>()
             {
                 new User()
                 {
-                    UserName = email,
-                    Email = email,
+                    UserName = admin_email,
+                    Email = admin_email,
                     EmailConfirmed = true,
-                    NormalizedEmail = email?.ToUpper(),
-                    NormalizedUserName = email?.ToUpper(),
+                    NormalizedEmail = admin_email?.ToUpper(),
+                    NormalizedUserName = admin_email?.ToUpper(),
+                    LockoutEnabled = false,
+                    SecurityStamp = Guid.NewGuid().ToString("D")
+                },
+                new User()
+                {
+                    UserName = user_email,
+                    Email = user_email,
+                    EmailConfirmed = true,
+                    NormalizedEmail = user_email?.ToUpper(),
+                    NormalizedUserName = user_email?.ToUpper(),
                     LockoutEnabled = false,
                     SecurityStamp = Guid.NewGuid().ToString("D")
                 }
@@ -62,14 +76,20 @@ public static class ModelBuilderExtensions
             
            
             
-            users[0].PasswordHash = passwordHasher.HashPassword(users[0], password);
+            users[0].PasswordHash = passwordHasher.HashPassword(users[0], admin_password);
+            users[1].PasswordHash = passwordHasher.HashPassword(users[1], user_password);
 
-            List<IdentityUserRole<string>> userRoles = new List<IdentityUserRole<string>>()
+        List<IdentityUserRole<string>> userRoles = new List<IdentityUserRole<string>>()
             {
                 new IdentityUserRole<string>()
                 {
                     UserId = users[0].Id,
                     RoleId = roles[0].Id
+                },
+                new IdentityUserRole<string>()
+                {
+                    UserId = users[1].Id,
+                    RoleId = roles[1].Id
                 }
             };
 

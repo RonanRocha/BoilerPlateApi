@@ -1,0 +1,20 @@
+Para gerar um QR Code para uso com aplicativos de autenticação como Google Authenticator ou Microsoft Authenticator, você pode seguir os passos abaixo. Isso geralmente é usado para configurar autenticação de dois fatores (2FA) em sistemas que utilizam o protocolo TOTP (Time-based One-Time Password).
+
+1. Gerar uma chave secreta
+O sistema precisa gerar uma chave secreta única para cada usuário. Essa chave será compartilhada com o aplicativo autenticador via QR Code.
+Exemplo de chave secreta: JBSWY3DPEHPK3PXP.
+2. Criar o URI no formato TOTP
+O URI deve seguir o padrão definido pelo RFC 6238. O formato é:
+
+
+Copiar o código
+otpauth://totp/NOME_DO_SERVIÇO:USUÁRIO?secret=CHAVE_SECRETA&issuer=NOME_DO_SERVIÇO
+NOME_DO_SERVIÇO: Nome do sistema ou aplicativo (ex.: "MinhaEmpresa").
+USUÁRIO: Identificação do usuário (ex.: email ou nome de usuário).
+CHAVE_SECRETA: A chave secreta gerada no passo anterior.
+issuer: Nome do serviço para exibição no aplicativo autenticador.
+Exemplo:
+
+
+Copiar o código
+otpauth://totp/MinhaEmpresa:usuario@email.com?secret=JBSWY3DPEHPK3PXP&issuer=MinhaEmpresa

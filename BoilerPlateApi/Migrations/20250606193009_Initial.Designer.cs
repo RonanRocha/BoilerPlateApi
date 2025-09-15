@@ -5,96 +5,86 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
 #nullable disable
 
 namespace BoilerPlateApi.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20250328201256_seed_user_claims")]
-    partial class seed_user_claims
+    [Migration("20250606193009_Initial")]
+    partial class Initial
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
-            modelBuilder
-                .HasAnnotation("ProductVersion", "8.0.14")
-                .HasAnnotation("Relational:MaxIdentifierLength", 63);
+            modelBuilder.HasAnnotation("ProductVersion", "8.0.14");
 
-            NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
-
-            modelBuilder.Entity("BoilerPlateApi.Models.Account.User", b =>
+            modelBuilder.Entity("BoilerPlateApi.Models.User", b =>
                 {
                     b.Property<string>("Id")
-                        .HasColumnType("text")
+                        .HasColumnType("TEXT")
                         .HasColumnName("id");
 
                     b.Property<int>("AccessFailedCount")
-                        .HasColumnType("integer")
+                        .HasColumnType("INTEGER")
                         .HasColumnName("accessfailedcount");
 
                     b.Property<string>("ConcurrencyStamp")
                         .IsConcurrencyToken()
-                        .HasColumnType("text")
+                        .HasColumnType("TEXT")
                         .HasColumnName("concurrencystamp");
 
                     b.Property<string>("Email")
                         .HasMaxLength(256)
-                        .HasColumnType("character varying(256)")
+                        .HasColumnType("TEXT")
                         .HasColumnName("email");
 
                     b.Property<bool>("EmailConfirmed")
-                        .HasColumnType("boolean")
+                        .HasColumnType("INTEGER")
                         .HasColumnName("emailconfirmed");
 
                     b.Property<bool>("LockoutEnabled")
-                        .HasColumnType("boolean")
+                        .HasColumnType("INTEGER")
                         .HasColumnName("lockoutenabled");
 
                     b.Property<DateTimeOffset?>("LockoutEnd")
-                        .HasColumnType("timestamp with time zone")
+                        .HasColumnType("TEXT")
                         .HasColumnName("lockoutend");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasColumnType("text")
-                        .HasColumnName("name");
 
                     b.Property<string>("NormalizedEmail")
                         .HasMaxLength(256)
-                        .HasColumnType("character varying(256)")
+                        .HasColumnType("TEXT")
                         .HasColumnName("normalizedemail");
 
                     b.Property<string>("NormalizedUserName")
                         .HasMaxLength(256)
-                        .HasColumnType("character varying(256)")
+                        .HasColumnType("TEXT")
                         .HasColumnName("normalizedusername");
 
                     b.Property<string>("PasswordHash")
-                        .HasColumnType("text")
+                        .HasColumnType("TEXT")
                         .HasColumnName("passwordhash");
 
                     b.Property<string>("PhoneNumber")
-                        .HasColumnType("text")
+                        .HasColumnType("TEXT")
                         .HasColumnName("phonenumber");
 
                     b.Property<bool>("PhoneNumberConfirmed")
-                        .HasColumnType("boolean")
+                        .HasColumnType("INTEGER")
                         .HasColumnName("phonenumberconfirmed");
 
                     b.Property<string>("SecurityStamp")
-                        .HasColumnType("text")
+                        .HasColumnType("TEXT")
                         .HasColumnName("securitystamp");
 
                     b.Property<bool>("TwoFactorEnabled")
-                        .HasColumnType("boolean")
+                        .HasColumnType("INTEGER")
                         .HasColumnName("twofactorenabled");
 
                     b.Property<string>("UserName")
                         .HasMaxLength(256)
-                        .HasColumnType("character varying(256)")
+                        .HasColumnType("TEXT")
                         .HasColumnName("username");
 
                     b.HasKey("Id")
@@ -112,59 +102,57 @@ namespace BoilerPlateApi.Migrations
                     b.HasData(
                         new
                         {
-                            Id = "bab6cc5a-645a-434a-8682-42448751f780",
+                            Id = "80737bc0-4c1d-45a9-95ee-da624677ecb6",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "97743d27-fd54-41f7-9ad2-aaa2f67f7a93",
+                            ConcurrencyStamp = "02628bbd-b26b-4759-9e97-379037498e14",
                             Email = "admin@localhost",
                             EmailConfirmed = true,
                             LockoutEnabled = false,
-                            Name = "Admin User",
                             NormalizedEmail = "ADMIN@LOCALHOST",
                             NormalizedUserName = "ADMIN@LOCALHOST",
-                            PasswordHash = "AQAAAAIAAYagAAAAEH6BvuCgo2it3eplX8fmUYAsy9UtZ1sBReXVIyY+p13AR0tRAT0Xx69p8pwNtCuWmA==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEP5Vl5ornA9O6+QJ4sTsWGUjd2kEPi/lLCwXPOozqBS1WwoPMx8v43bpc5jFoK/CgQ==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "111165f1-9fc0-46e7-8701-422b50160d03",
+                            SecurityStamp = "9184a240-4232-4c84-a439-84880a1440a9",
                             TwoFactorEnabled = false,
                             UserName = "admin@localhost"
                         },
                         new
                         {
-                            Id = "cd703a23-5b94-45dd-bfd9-06ca835baae0",
+                            Id = "7f82f5e8-5a0d-4aad-8300-2026ad0ac1cb",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "e32673c9-9d2b-4bb7-8385-bd1e5a0309d4",
-                            Email = "usuario@localhost",
+                            ConcurrencyStamp = "d9e0ff4b-9ce2-4b37-ab84-b8f00882324e",
+                            Email = "user@localhost",
                             EmailConfirmed = true,
                             LockoutEnabled = false,
-                            Name = "Default User",
-                            NormalizedEmail = "USUARIO@LOCALHOST",
-                            NormalizedUserName = "USUARIO@LOCALHOST",
-                            PasswordHash = "AQAAAAIAAYagAAAAEM6esS307MdRRbgV3KlYQnXEiMVZmoO0kqhoBSb54Ii3tL35X4YYJWFXHX1K6WxuVw==",
+                            NormalizedEmail = "USER@LOCALHOST",
+                            NormalizedUserName = "USER@LOCALHOST",
+                            PasswordHash = "AQAAAAIAAYagAAAAEBwX5kuBlhLvG06ioURcOtI0NGnmTf+hhWQEaEGYR/rvA1jZCQP3Tdos5HzQE5q8ig==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "62b3c213-dc60-4fda-83ac-96f72f694f14",
+                            SecurityStamp = "cccef8fd-eff8-4b0f-a968-62abf2f81de0",
                             TwoFactorEnabled = false,
-                            UserName = "usuario@localhost"
+                            UserName = "user@localhost"
                         });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
                 {
                     b.Property<string>("Id")
-                        .HasColumnType("text")
+                        .HasColumnType("TEXT")
                         .HasColumnName("id");
 
                     b.Property<string>("ConcurrencyStamp")
                         .IsConcurrencyToken()
-                        .HasColumnType("text")
+                        .HasColumnType("TEXT")
                         .HasColumnName("concurrencystamp");
 
                     b.Property<string>("Name")
                         .HasMaxLength(256)
-                        .HasColumnType("character varying(256)")
+                        .HasColumnType("TEXT")
                         .HasColumnName("name");
 
                     b.Property<string>("NormalizedName")
                         .HasMaxLength(256)
-                        .HasColumnType("character varying(256)")
+                        .HasColumnType("TEXT")
                         .HasColumnName("normalizedname");
 
                     b.HasKey("Id")
@@ -179,13 +167,13 @@ namespace BoilerPlateApi.Migrations
                     b.HasData(
                         new
                         {
-                            Id = "18c21b5e-5a27-4f8b-8967-4883eff17729",
+                            Id = "a067d425-ea05-42f5-b276-51138338b58f",
                             Name = "Admin",
                             NormalizedName = "ADMIN"
                         },
                         new
                         {
-                            Id = "e9291ec8-469b-4cb4-b072-496d21e41db7",
+                            Id = "819a0d3a-2fd3-43ed-80c4-3b399853d64d",
                             Name = "User",
                             NormalizedName = "USER"
                         });
@@ -195,22 +183,20 @@ namespace BoilerPlateApi.Migrations
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer")
+                        .HasColumnType("INTEGER")
                         .HasColumnName("id");
 
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
-
                     b.Property<string>("ClaimType")
-                        .HasColumnType("text")
+                        .HasColumnType("TEXT")
                         .HasColumnName("claimtype");
 
                     b.Property<string>("ClaimValue")
-                        .HasColumnType("text")
+                        .HasColumnType("TEXT")
                         .HasColumnName("claimvalue");
 
                     b.Property<string>("RoleId")
                         .IsRequired()
-                        .HasColumnType("text")
+                        .HasColumnType("TEXT")
                         .HasColumnName("roleid");
 
                     b.HasKey("Id")
@@ -226,22 +212,20 @@ namespace BoilerPlateApi.Migrations
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer")
+                        .HasColumnType("INTEGER")
                         .HasColumnName("id");
 
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
-
                     b.Property<string>("ClaimType")
-                        .HasColumnType("text")
+                        .HasColumnType("TEXT")
                         .HasColumnName("claimtype");
 
                     b.Property<string>("ClaimValue")
-                        .HasColumnType("text")
+                        .HasColumnType("TEXT")
                         .HasColumnName("claimvalue");
 
                     b.Property<string>("UserId")
                         .IsRequired()
-                        .HasColumnType("text")
+                        .HasColumnType("TEXT")
                         .HasColumnName("userid");
 
                     b.HasKey("Id")
@@ -258,41 +242,34 @@ namespace BoilerPlateApi.Migrations
                             Id = 1,
                             ClaimType = "Permission",
                             ClaimValue = "CanRead",
-                            UserId = "bab6cc5a-645a-434a-8682-42448751f780"
+                            UserId = "80737bc0-4c1d-45a9-95ee-da624677ecb6"
                         },
                         new
                         {
                             Id = 2,
                             ClaimType = "Permission",
                             ClaimValue = "CanWrite",
-                            UserId = "bab6cc5a-645a-434a-8682-42448751f780"
-                        },
-                        new
-                        {
-                            Id = 3,
-                            ClaimType = "Permission",
-                            ClaimValue = "CanRead",
-                            UserId = "cd703a23-5b94-45dd-bfd9-06ca835baae0"
+                            UserId = "80737bc0-4c1d-45a9-95ee-da624677ecb6"
                         });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<string>", b =>
                 {
                     b.Property<string>("LoginProvider")
-                        .HasColumnType("text")
+                        .HasColumnType("TEXT")
                         .HasColumnName("loginprovider");
 
                     b.Property<string>("ProviderKey")
-                        .HasColumnType("text")
+                        .HasColumnType("TEXT")
                         .HasColumnName("providerkey");
 
                     b.Property<string>("ProviderDisplayName")
-                        .HasColumnType("text")
+                        .HasColumnType("TEXT")
                         .HasColumnName("providerdisplayname");
 
                     b.Property<string>("UserId")
                         .IsRequired()
-                        .HasColumnType("text")
+                        .HasColumnType("TEXT")
                         .HasColumnName("userid");
 
                     b.HasKey("LoginProvider", "ProviderKey")
@@ -307,11 +284,11 @@ namespace BoilerPlateApi.Migrations
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserRole<string>", b =>
                 {
                     b.Property<string>("UserId")
-                        .HasColumnType("text")
+                        .HasColumnType("TEXT")
                         .HasColumnName("userid");
 
                     b.Property<string>("RoleId")
-                        .HasColumnType("text")
+                        .HasColumnType("TEXT")
                         .HasColumnName("roleid");
 
                     b.HasKey("UserId", "RoleId")
@@ -325,32 +302,32 @@ namespace BoilerPlateApi.Migrations
                     b.HasData(
                         new
                         {
-                            UserId = "bab6cc5a-645a-434a-8682-42448751f780",
-                            RoleId = "18c21b5e-5a27-4f8b-8967-4883eff17729"
+                            UserId = "80737bc0-4c1d-45a9-95ee-da624677ecb6",
+                            RoleId = "a067d425-ea05-42f5-b276-51138338b58f"
                         },
                         new
                         {
-                            UserId = "cd703a23-5b94-45dd-bfd9-06ca835baae0",
-                            RoleId = "e9291ec8-469b-4cb4-b072-496d21e41db7"
+                            UserId = "7f82f5e8-5a0d-4aad-8300-2026ad0ac1cb",
+                            RoleId = "819a0d3a-2fd3-43ed-80c4-3b399853d64d"
                         });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<string>", b =>
                 {
                     b.Property<string>("UserId")
-                        .HasColumnType("text")
+                        .HasColumnType("TEXT")
                         .HasColumnName("userid");
 
                     b.Property<string>("LoginProvider")
-                        .HasColumnType("text")
+                        .HasColumnType("TEXT")
                         .HasColumnName("loginprovider");
 
                     b.Property<string>("Name")
-                        .HasColumnType("text")
+                        .HasColumnType("TEXT")
                         .HasColumnName("name");
 
                     b.Property<string>("Value")
-                        .HasColumnType("text")
+                        .HasColumnType("TEXT")
                         .HasColumnName("value");
 
                     b.HasKey("UserId", "LoginProvider", "Name")
@@ -371,7 +348,7 @@ namespace BoilerPlateApi.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<string>", b =>
                 {
-                    b.HasOne("BoilerPlateApi.Models.Account.User", null)
+                    b.HasOne("BoilerPlateApi.Models.User", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -381,7 +358,7 @@ namespace BoilerPlateApi.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<string>", b =>
                 {
-                    b.HasOne("BoilerPlateApi.Models.Account.User", null)
+                    b.HasOne("BoilerPlateApi.Models.User", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -398,7 +375,7 @@ namespace BoilerPlateApi.Migrations
                         .IsRequired()
                         .HasConstraintName("fk_user_roles_role_roleid");
 
-                    b.HasOne("BoilerPlateApi.Models.Account.User", null)
+                    b.HasOne("BoilerPlateApi.Models.User", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -408,7 +385,7 @@ namespace BoilerPlateApi.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<string>", b =>
                 {
-                    b.HasOne("BoilerPlateApi.Models.Account.User", null)
+                    b.HasOne("BoilerPlateApi.Models.User", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)

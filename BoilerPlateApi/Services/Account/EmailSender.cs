@@ -29,7 +29,7 @@ public class EmailSender<TUser>(
             var link = linkGenerator.GetUriByPage(
                 request.HttpContext,
                 $"/api/v{Convert.ToInt32(configuration["AuthenticationApiVersion"])}/authentication/confirmEmail",
-                values: new { userId = user.Id, token = confirmationLink },
+                values: new { userId = user.Id, code = confirmationLink, changedEmail = email },
                 scheme: request?.Scheme
             );
         }
